@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelArena - Free Online Games</title>
+<style>
+body{margin:0;background:#101525;color:white;font-family:Arial;text-align:center}
+header{background:#202b45;padding:25px}
+h1{color:#55e6ff}
+.container{max-width:900px;margin:auto;padding:15px}
+.ad{background:#202020;border:1px dashed #777;padding:25px;margin:20px 0;color:#aaa}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.card{background:#202b45;padding:20px;border-radius:15px}
+button{background:#00c9ff;color:#111;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;margin:5px;cursor:pointer}
+input{padding:12px;border-radius:8px;width:80px}
+footer{padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎮 PixelArena</h1>
+<p>Play Free Online Mini Games!</p>
+</header>
+
+<div class="container">
+
+<div class="ad">
+ADVERTISEMENT SPACE<br>
+Connect an ad network after publishing your website.
+</div>
+
+<div class="games">
+
+<div class="card">
+<h2>🔢 Number Guess</h2>
+<p>Guess a number from 1 to 10</p>
+<input id="guess" type="number">
+<button onclick="guess()">Guess</button>
+<p id="guessResult"></p>
+</div>
+
+<div class="card">
+<h2>✊ Rock Paper Scissors</h2>
+<button onclick="rps('Rock')">Rock</button>
+<button onclick="rps('Paper')">Paper</button>
+<button onclick="rps('Scissors')">Scissors</button>
+<p id="rpsResult">Choose your move!</p>
+</div>
+
+<div class="card">
+<h2>⚡ Reaction Test</h2>
+<p>Tap the button as fast as possible!</p>
+<button onclick="reaction()">Tap Me!</button>
+<p id="reactionResult">Ready?</p>
+</div>
+
+<div class="card">
+<h2>🧠 Quick Math</h2>
+<p id="mathQuestion"></p>
+<input id="mathAnswer" type="number">
+<button onclick="checkMath()">Answer</button>
+<p id="mathResult"></p>
+</div>
+
+<div class="card">
+<h2>🎲 Lucky Dice</h2>
+<button onclick="dice()">Roll Dice</button>
+<h2 id="diceResult">🎲</h2>
+</div>
+
+</div>
+
+<div class="ad">
+ADVERTISEMENT SPACE<br>
+Real ads need an approved advertising account.
+</div>
+
+</div>
+
+<footer>
+PixelArena © 2026 | Free Online Games
+</footer>
+
+<script>
+function guess(){
+let n=Math.floor(Math.random()*10)+1;
+let g=Number(document.getElementById("guess").value);
+document.getElementById("guessResult").innerText=
+g===n?"🎉 Correct! The number was "+n:"Try again! The number was "+n;
+}
+
+function rps(player){
+let choices=["Rock","Paper","Scissors"];
+let computer=choices[Math.floor(Math.random()*3)];
+let result="";
+if(player===computer)result="Draw!";
+else if((player==="Rock"&&computer==="Scissors")||
+(player==="Paper"&&computer==="Rock")||
+(player==="Scissors"&&computer==="Paper"))
+result="You Win! 🎉";
+else result="Computer Wins!";
+document.getElementById("rpsResult").innerText=
+"You: "+player+" | Computer: "+computer+" | "+result;
+}
+
+let start=Date.now();
+function reaction(){
+let time=(Date.now()-start)/1000;
+document.getElementById("reactionResult").innerText=
+"Your reaction time: "+time.toFixed(2)+" seconds!";
+start=Date.now();
+}
+
+let a=Math.floor(Math.random()*10);
+let b=Math.floor(Math.random()*10);
+document.getElementById("mathQuestion").innerText=a+" + "+b+" = ?";
+function checkMath(){
+let answer=Number(document.getElementById("mathAnswer").value);
+document.getElementById("mathResult").innerText=
+answer===a+b?"Correct! 🎉":"Wrong! Answer: "+(a+b);
+a=Math.floor(Math.random()*10);
+b=Math.floor(Math.random()*10);
+document.getElementById("mathQuestion").innerText=a+" + "+b+" = ?";
+}
+
+function dice(){
+let n=Math.floor(Math.random()*6)+1;
+document.getElementById("diceResult").innerText="🎲 You rolled "+n;
+}
+</script>
+
+</body>
+</html>
